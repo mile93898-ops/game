@@ -1,0 +1,260 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a3d2e;
+  font-family: system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.game-board {
+  position: relative;
+  width: min(100vw, 1920px);
+  line-height: 0;
+  margin-inline: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.game-board__bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+  pointer-events: none;
+  user-select: none;
+}
+
+.game-board__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.control-strip {
+  pointer-events: auto;
+}
+
+.playfield {
+  position: absolute;
+  inset: 0 0 20% 0;
+  isolation: isolate;
+}
+
+.sprite {
+  position: absolute;
+  display: block;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  max-width: 4%;
+  max-height: 5.5%;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+  z-index: 2;
+}
+
+.sprite--bee {
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scaleX(1);
+  transform-origin: center;
+  will-change: transform, left, top;
+  /* 約為整張底圖高度的 1/10（遊戲區為上 80%，故以 playfield 高度的 12% 為主） */
+  max-width: min(9.5%, 200px);
+  max-height: min(12.5%, 140px);
+  z-index: 50;
+}
+
+.flower-unit {
+  position: absolute;
+  width: 4%;
+  max-width: 140px;
+  z-index: 2;
+  line-height: 0;
+}
+
+.flower-unit--a {
+  left: 34%;
+  top: 8%;
+  transform: translateX(-50%);
+}
+
+.flower-unit--b {
+  right: 2%;
+  top: 36%;
+  transform: translateX(50%);
+}
+
+.flower-unit .sprite--flower {
+  position: relative;
+  left: auto;
+  top: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: 5.5%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.flower-ok {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 55%;
+  max-width: 72px;
+  height: auto;
+  transform: translate(-50%, -6px);
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  z-index: 3;
+}
+
+.pollination-success {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: rgba(15, 40, 25, 0.35);
+}
+
+.pollination-success[hidden] {
+  display: none !important;
+}
+
+.pollination-success__text {
+  margin: 0;
+  padding: 0.5em 1.1em;
+  font-size: clamp(1.35rem, 4vmin, 2.25rem);
+  font-weight: 700;
+  color: #fffef0;
+  text-shadow: 0 2px 0 #2a6b3a, 0 0 18px rgba(255, 240, 160, 0.55);
+  letter-spacing: 0.08em;
+  border-radius: 14px;
+  background: linear-gradient(165deg, rgba(72, 168, 96, 0.95), rgba(28, 92, 52, 0.92));
+  border: 3px solid rgba(255, 255, 220, 0.45);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.sprite--dragonfly {
+  left: 14%;
+  top: 46%;
+  max-width: min(4.8%, 120px);
+  max-height: min(6.5%, 100px);
+}
+
+.sprite--berry {
+  left: 6%;
+  bottom: 4%;
+  max-width: min(4.5%, 110px);
+  max-height: min(6%, 95px);
+}
+
+.sprite--scallion {
+  right: 22%;
+  top: 48%;
+  max-width: min(4.8%, 115px);
+  max-height: min(6.5%, 100px);
+}
+
+.control-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 2.5% 0 3%;
+}
+
+.dpad {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(4px, 0.45vmin, 10px);
+  padding: clamp(4px, 0.55vmin, 10px) clamp(8px, 0.9vmin, 14px);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.dpad__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(26px, 2.85vmin, 38px);
+  height: clamp(26px, 2.85vmin, 38px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+  pointer-events: auto;
+  border-radius: 8px;
+}
+
+.dpad__btn:focus-visible {
+  outline: 2px solid #fff7;
+  outline-offset: 2px;
+}
+
+.dpad__arrow {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+.dpad__arrow--right {
+  transform: none;
+}
+
+.dpad__arrow--left {
+  transform: rotate(180deg);
+}
+
+.dpad__arrow--up {
+  transform: rotate(-90deg);
+}
+
+.dpad__arrow--down {
+  transform: rotate(90deg);
+}
+
+@media (max-width: 520px) {
+  .game-board {
+    border-radius: 0;
+    width: 100vw;
+  }
+
+  .dpad {
+    gap: 4px;
+    padding: 4px 8px;
+  }
+
+  .dpad__btn {
+    width: clamp(24px, 7.5vw, 34px);
+    height: clamp(24px, 7.5vw, 34px);
+  }
+}
